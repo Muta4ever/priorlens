@@ -13,9 +13,11 @@ The first slice is intentionally small and testable:
 - a retriever protocol that keeps search independent from any specific model;
 - a deterministic TF-IDF baseline;
 - ranked results with scores and matched-term explanations.
+- a stable CSV corpus contract;
+- citation-aware Recall, NDCG, and MRR evaluation primitives.
 
-Semantic retrieval, patent-citation evaluation, corpus ingestion, and the user
-interface will be added on top of this core.
+Semantic retrieval, larger-scale patent-citation datasets, and the user interface
+will be added on top of this core.
 
 ## Development
 
