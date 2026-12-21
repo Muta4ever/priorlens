@@ -3,11 +3,12 @@
 from .corpus import load_patents_csv
 from .domain import Patent, SearchResult
 from .evaluation import EvaluationQuery, EvaluationSummary, evaluate
-from .retrieval import TfidfRetriever
+from .retrieval import EmbeddingRetriever, TfidfRetriever
 
 __all__ = [
     "EvaluationQuery",
     "EvaluationSummary",
+    "EmbeddingRetriever",
     "Patent",
     "SearchResult",
     "TfidfRetriever",

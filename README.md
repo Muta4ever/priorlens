@@ -12,12 +12,18 @@ The first slice is intentionally small and testable:
 - a typed patent document model;
 - a retriever protocol that keeps search independent from any specific model;
 - a deterministic TF-IDF baseline;
+- an optional sentence-embedding retriever using the same search interface;
 - ranked results with scores and matched-term explanations.
 - a stable CSV corpus contract;
 - citation-aware Recall, NDCG, and MRR evaluation primitives.
 
-Semantic retrieval, larger-scale patent-citation datasets, and the user interface
-will be added on top of this core.
+Larger-scale patent-citation datasets and the user interface will be added on top
+of this core. Install the semantic extra when you want to load the default
+`all-MiniLM-L6-v2` model:
+
+```bash
+pip install -e '.[semantic]'
+```
 
 ## Development
 
