@@ -1,0 +1,38 @@
+# PriorLens
+
+PriorLens is an explainable prior-art search system for early patent research.
+It is an independent rebuild inspired by the useful ideas in the original PatentLens
+project, with a cleaner architecture and room to grow into semantic search,
+citation-aware evaluation, and claim-level analysis.
+
+## Current status
+
+The first slice is intentionally small and testable:
+
+- a typed patent document model;
+- a retriever protocol that keeps search independent from any specific model;
+- a deterministic TF-IDF baseline;
+- ranked results with scores and matched-term explanations.
+
+Semantic retrieval, patent-citation evaluation, corpus ingestion, and the user
+interface will be added on top of this core.
+
+## Development
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e '.[dev]'
+pytest
+```
+
+## Design direction
+
+PriorLens separates the system into four layers:
+
+1. **Domain** — patent records, search requests, and ranked results.
+2. **Retrieval** — interchangeable lexical, semantic, and hybrid indexes.
+3. **Evaluation** — citation-based relevance datasets and ranking metrics.
+4. **Application** — API and UI flows that consume the core without owning model logic.
+
+The system is a research aid, not legal advice or a novelty determination.
