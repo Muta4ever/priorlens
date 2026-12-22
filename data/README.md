@@ -1,6 +1,7 @@
 # Development corpus
 
-`sample/patents_g06n3.csv` is a 3,012-row development snapshot of US patents
+`sample/patents_g06n3.csv` loads 3,000 valid patent records from a development
+snapshot of US patents
 classified under CPC prefix `G06N3`. It contains title, abstract, dates, CPC
 codes, and pipe-delimited cited patent publication numbers.
 
