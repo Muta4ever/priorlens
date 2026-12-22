@@ -40,6 +40,14 @@ Run the local citation-based evaluation:
 python scripts/evaluate_local.py
 ```
 
+Compare both retrievers on the same queries:
+
+```bash
+python scripts/compare_retrievers.py
+pip install -e '.[semantic]'
+python scripts/compare_retrievers.py --semantic
+```
+
 The committed 3,012-row G06N3 snapshot is a development corpus, not a final
 benchmark. See [`data/README.md`](data/README.md) for its scope and limitations.
 
