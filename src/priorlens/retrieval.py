@@ -116,3 +116,63 @@ class EmbeddingRetriever:
             SearchResult(patent=self._patents[index], score=float(scores[index]))
             for index in ranked[:top_k]
         ]
+
+
+class HybridRetriever:
+    """Weighted score fusion for complementary retrievers.
+
+    Each component returns cosine-like scores in the same [0, 1] range for the
+    current implementations. The component weights are normalized so callers
+    can use intuitive values such as ``[2, 1]``.
+    """
+
+    name = "hybrid"
+
+    def __init__(self, retrievers: Sequence, weights: Sequence[float] | None = None) -> None:
+        if not retrievers:
+            raise ValueError("At least one retriever is required")
+        if weights is None:
+            weights = [1.0] * len(retrievers)
+        if len(retrievers) != len(weights) or any(weight < 0 for weight in weights):
+            raise ValueError("weights must match retrievers and be non-negative")
+        if not any(weights):
+            raise ValueError("At least one weight must be positive")
+        total = sum(weights)
+        self._retrievers = tuple(retrievers)
+        self._weights = tuple(weight / total for weight in weights)
+        self._patents: tuple[Patent, ...] = ()
+
+    def fit(self, patents: Sequence[Patent]) -> "HybridRetriever":
+        if not patents:
+            raise ValueError("At least one patent is required to fit the retriever")
+        self._patents = tuple(patents)
+        for retriever in self._retrievers:
+            retriever.fit(self._patents)
+        return self
+
+    def search(self, query: str, *, top_k: int = 10) -> list[SearchResult]:
+        if not self._patents:
+            raise RuntimeError("The retriever must be fitted before searching")
+        if top_k < 1:
+            raise ValueError("top_k must be at least 1")
+
+        candidate_k = min(len(self._patents), max(top_k * 5, top_k))
+        combined: dict[str, float] = {}
+        patents_by_id: dict[str, Patent] = {}
+        explanations: dict[str, set[str]] = {}
+        for retriever, weight in zip(self._retrievers, self._weights):
+            for result in retriever.search(query, top_k=candidate_k):
+                publication_number = result.patent.publication_number
+                combined[publication_number] = combined.get(publication_number, 0.0) + weight * result.score
+                patents_by_id[publication_number] = result.patent
+                explanations.setdefault(publication_number, set()).update(result.matched_terms)
+
+        ranked_ids = sorted(combined, key=lambda publication_number: (-combined[publication_number], publication_number))
+        return [
+            SearchResult(
+                patent=patents_by_id[publication_number],
+                score=combined[publication_number],
+                matched_terms=tuple(sorted(explanations[publication_number])),
+            )
+            for publication_number in ranked_ids[:top_k]
+        ]

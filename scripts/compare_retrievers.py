@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from priorlens import (  # noqa: E402
     EmbeddingRetriever,
+    HybridRetriever,
     TfidfRetriever,
     citation_queries,
     evaluate,
@@ -58,6 +59,15 @@ def main() -> None:
 
     semantic = EmbeddingRetriever().fit(patents)
     evaluate_model("MiniLM", semantic, queries, args.top_k)
+
+    # Use fresh components here so the benchmark does not refit the same
+    # MiniLM index a second time after the standalone semantic measurement.
+    del semantic
+    hybrid = HybridRetriever(
+        [TfidfRetriever(), EmbeddingRetriever()],
+        weights=[1.0, 1.0],
+    ).fit(patents)
+    evaluate_model("Hybrid", hybrid, queries, args.top_k)
 
 
 if __name__ == "__main__":
