@@ -10,6 +10,10 @@ class Patent:
     publication_number: str
     title: str
     abstract: str = ""
+    filing_date: str = ""
+    publication_date: str = ""
+    cpc_codes: tuple[str, ...] = ()
+    cited_patents: tuple[str, ...] = ()
 
     @property
     def searchable_text(self) -> str:

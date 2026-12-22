@@ -34,6 +34,15 @@ pip install -e '.[dev]'
 pytest
 ```
 
+Run the local citation-based evaluation:
+
+```bash
+python scripts/evaluate_local.py
+```
+
+The committed 3,012-row G06N3 snapshot is a development corpus, not a final
+benchmark. See [`data/README.md`](data/README.md) for its scope and limitations.
+
 ## Design direction
 
 PriorLens separates the system into four layers:

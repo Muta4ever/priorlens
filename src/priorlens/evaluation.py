@@ -14,6 +14,7 @@ class EvaluationQuery:
     query_id: str
     text: str
     relevant_publication_numbers: frozenset[str]
+    exclude_publication_number: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,7 +55,11 @@ def evaluate(
     for query in query_list:
         relevant = query.relevant_publication_numbers
         results = search(query.text, max_k)
-        ranked_ids = [result.patent.publication_number for result in results]
+        ranked_ids = [
+            result.patent.publication_number
+            for result in results
+            if result.patent.publication_number != query.exclude_publication_number
+        ][:max_k]
         first_hit = next(
             (rank for rank, publication_number in enumerate(ranked_ids, start=1)
              if publication_number in relevant),
