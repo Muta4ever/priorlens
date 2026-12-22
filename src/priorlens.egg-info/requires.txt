@@ -1,8 +1,0 @@
-scikit-learn<2,>=1.4
-
-[dev]
-pytest<9,>=8
-ruff<1,>=0.6
-
-[semantic]
-sentence-transformers<6,>=3
